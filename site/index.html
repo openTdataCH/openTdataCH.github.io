@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>openTdataCH Projects</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --portal-blue: #384e77;
+      --canvas: #f3f5f8;
+      --ink: #172338;
+      --muted: #47566d;
+      --border: #d6deea;
+      --gutter: clamp(1.25rem, 3vw, 3rem);
+      font: 100% / 1.55 system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 82rem;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .hero {
+      background: var(--portal-blue);
+      color: #fff;
+    }
+
+    .masthead {
+      padding-block: 0.75rem;
+      border-bottom: 1px solid rgb(255 255 255 / 25%);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand::before {
+      --square: linear-gradient(currentColor, currentColor);
+      flex: 0 0 2.125rem;
+      height: 2.125rem;
+      border-radius: 0.55rem;
+      color: var(--portal-blue);
+      background:
+        var(--square) 38% 38% / 0.3rem 0.3rem no-repeat,
+        var(--square) 62% 38% / 0.3rem 0.3rem no-repeat,
+        var(--square) 38% 62% / 0.3rem 0.3rem no-repeat,
+        var(--square) 62% 62% / 0.3rem 0.3rem no-repeat #d9e6fd;
+      content: "";
+    }
+
+    .hero-copy {
+      padding-block: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+    }
+
+    .hero-copy p {
+      margin: 0.625rem 0 0;
+      color: #e5edf9;
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+    }
+
+    .hero-copy a {
+      color: inherit;
+      text-underline-offset: 0.18em;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      margin: 0;
+      padding: clamp(1.25rem, 2.5vw, 2rem) 0;
+      list-style: none;
+    }
+
+    @media (min-width: 40rem) {
+      .projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 76rem) {
+      .projects {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      padding: 1.125rem;
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: #fff;
+    }
+
+    .project-icon {
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.65rem;
+      background: #e5edff;
+      color: var(--portal-blue);
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .project-icon--monitor {
+      background: #dff2ea;
+      color: #166350;
+    }
+
+    .project-icon--api {
+      background: #efe7fc;
+      color: #593a87;
+      font: 700 1rem / 1 ui-monospace, monospace;
+    }
+
+    .project-icon--timeline {
+      background: #fff0d7;
+      color: #82501b;
+    }
+
+    .project-icon--formation {
+      background: #fbe6ec;
+      color: #842f47;
+    }
+
+    .project-icon--formation::before {
+      width: 0.4rem;
+      height: 0.5rem;
+      border-radius: 0.125rem;
+      background: currentColor;
+      box-shadow: -0.55rem 0, 0.55rem 0;
+      content: "";
+    }
+
+    .project h2 {
+      margin: 0.75rem 0 0.375rem;
+      font-size: 1.25rem;
+      letter-spacing: -0.035em;
+      line-height: 1.25;
+    }
+
+    .project p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-top: auto;
+      padding-top: 0.625rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-links a {
+      color: var(--portal-blue);
+      font-weight: 650;
+      text-decoration: none;
+      text-underline-offset: 0.2em;
+    }
+
+    .project-links .repo-link {
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .brand:hover,
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="masthead">
+        <a class="brand" href="https://opentransportdata.swiss/en/">
+          Open Transport Data Switzerland
+        </a>
+      </div>
+      <div class="hero-copy">
+        <h1>Explore our apps</h1>
+        <p>Your entry point for GitHub Pages projects from the <a href="https://github.com/openTdataCH">openTdataCH organization</a>.</p>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <ul class="projects" role="list">
+      <li class="project">
+        <span class="project-icon project-icon--api" aria-hidden="true">&lt;/&gt;</span>
+        <h2>API Explorer</h2>
+        <p>Browse OpenAPI specifications and try API requests in your browser.</p>
+        <div class="project-links">
+          <a href="https://opentdatach.github.io/api-explorer/" aria-label="Open app for API Explorer">Open app <span aria-hidden="true">→</span></a>
+          <a class="repo-link" href="https://github.com/openTdataCH/api-explorer" aria-label="Source on GitHub for API Explorer">Source on GitHub</a>
+        </div>
+      </li>
+      <li class="project">
+        <span class="project-icon project-icon--timeline" aria-hidden="true">◷</span>
+        <h2>GTFS-RT Monitor</h2>
+        <p>Inspect real-time trip updates and delays on an interactive timeline.</p>
+        <div class="project-links">
+          <a href="https://opentdatach.github.io/gtfs-rt-monitor/" aria-label="Open app for GTFS-RT Monitor">Open app <span aria-hidden="true">→</span></a>
+          <a class="repo-link" href="https://github.com/openTdataCH/gtfs-rt-monitor" aria-label="Source on GitHub for GTFS-RT Monitor">Source on GitHub</a>
+        </div>
+      </li>
+      <li class="project">
+        <span class="project-icon" aria-hidden="true">⇄</span>
+        <h2>OJP Demo App</h2>
+        <p>Try the Open Journey Planning (OJP) API in an interactive journey planner.</p>
+        <div class="project-links">
+          <a href="https://opentdatach.github.io/ojp-demo-app/" aria-label="Open app for OJP Demo App">Open app <span aria-hidden="true">→</span></a>
+          <a class="repo-link" href="https://github.com/openTdataCH/ojp-demo-app-src" aria-label="Source on GitHub for OJP Demo App">Source on GitHub</a>
+        </div>
+      </li>
+      <li class="project">
+        <span class="project-icon project-icon--monitor" aria-hidden="true">≋</span>
+        <h2>SIRI-SX Situation Monitor</h2>
+        <p>Monitor public transport disruptions from SIRI-SX feeds.</p>
+        <div class="project-links">
+          <a href="https://opentdatach.github.io/siri-sx/monitor/setup" aria-label="Open setup for SIRI-SX Situation Monitor">Open setup <span aria-hidden="true">→</span></a>
+          <a class="repo-link" href="https://github.com/openTdataCH/siri-sx-situation-monitor" aria-label="Source on GitHub for SIRI-SX Situation Monitor">Source on GitHub</a>
+        </div>
+      </li>
+      <li class="project">
+        <span class="project-icon project-icon--formation" aria-hidden="true"></span>
+        <h2>Train Formation View</h2>
+        <p>Explore Swiss train formations, coach layouts, and low-floor entrances.</p>
+        <div class="project-links">
+          <a href="https://opentdatach.github.io/train-formation-view/" aria-label="Open app for Train Formation View">Open app <span aria-hidden="true">→</span></a>
+          <a class="repo-link" href="https://github.com/openTdataCH/train-formation-view" aria-label="Source on GitHub for Train Formation View">Source on GitHub</a>
+        </div>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
